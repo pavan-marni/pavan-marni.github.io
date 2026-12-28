@@ -77,6 +77,12 @@
   .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: transform .2s, border-color .2s; }
   .card:hover { transform: translateY(-4px); border-color: var(--gold); }
   .art { background: var(--green-soft); border-bottom: 1px solid var(--line); }
+  .card.wide { grid-column: 1 / -1; }
+  @media (min-width: 801px) {
+    .card.wide { display: grid; grid-template-columns: 1fr 1fr; }
+    .card.wide .art { border-bottom: 0; border-right: 1px solid var(--line); position: relative; overflow: hidden; min-height: 330px; }
+    .card.wide .art svg { position: absolute; inset: 0; height: 100%; overflow: visible; }
+  }
   .art svg { display: block; width: 100%; height: auto; }
   .body { padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
   .kind { font-size: 13px; color: var(--muted); }
@@ -184,9 +190,36 @@
   <div class="wrap">
     <div class="eyebrow rv">Selected work</div>
     <h2 class="rv">Things I built, ran and shipped</h2>
-    <p class="sub rv">Two live tools you can try right now, and two stories from the field. Each one starts with a real problem.</p>
+    <p class="sub rv">Three live tools you can try right now, and two stories from the field. Each one starts with a real problem.</p>
 
     <div class="cards">
+
+      <article class="card wide rv">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 360 230" role="img" aria-label="Illustration of a city map with a gap marked on it">
+            <path d="M0 -70 L360 -98 M0 -4 L360 -28 M0 62 L360 40 M0 128 L360 112 M0 194 L360 184 M44 -250 L82 230 M135 -250 L164 230 M225 -250 L246 230 M314 -250 L322 230" fill="none" class="s-soft" stroke-width="3"/>
+            <path d="M0 214 C70 190 96 222 150 206 S262 168 360 208 L360 500 L0 500 Z" class="f-soft"/>
+            <circle cx="44" cy="34" r="9" class="f-green"/><circle cx="118" cy="94" r="9" class="f-green"/><circle cx="40" cy="160" r="9" class="f-green"/>
+            <circle cx="196" cy="24" r="9" class="f-green"/><circle cx="126" cy="172" r="9" class="f-green"/><circle cx="338" cy="150" r="9" class="f-green"/>
+            <circle cx="282" cy="24" r="5" class="f-gold"/><circle cx="296" cy="34" r="5" class="f-gold"/><circle cx="278" cy="42" r="5" class="f-gold"/><circle cx="306" cy="20" r="5" class="f-gold"/><circle cx="294" cy="52" r="5" class="f-gold"/>
+            <circle cx="226" cy="118" r="38" class="f-gold" opacity=".18"/><circle cx="226" cy="118" r="24" class="f-card s-gold" stroke-width="4"/>
+            <text x="226" y="126" text-anchor="middle" style="font:700 22px Georgia,serif" class="f-gold">?</text>
+            <text x="226" y="174" text-anchor="middle" class="t">gap, or a warning?</text>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="kind">Location analytics &middot; public data</div>
+          <h3>Boston Business Gaps</h3>
+          <p class="result">Can a model find a city's missing businesses? I hid 565 real ones to find out. Supermarkets spread out, cafes cluster, and gyms follow no clear rule.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">GeoPandas</span><span class="tag">Huff model</span><span class="tag">Poisson regression</span><span class="tag">Interactive map</span></div>
+          <div class="links"><a href="https://pavan-marni.github.io/boston-business-gaps/" rel="noopener">Try it live</a><a href="https://github.com/pavan-marni/boston-business-gaps" rel="noopener">Code</a></div>
+          <details><summary>How it works</summary>
+            <p><b>Problem:</b> A viral reel claimed AI could simulate a city and find what it was missing. The small print said "simulated demo city".</p>
+            <p><b>What I did:</b> Rebuilt the idea for Boston with Census, jobs, spending and city license data. You can click anywhere to test a new supermarket, cafe or gym, or close an existing one.</p>
+            <p><b>How I checked it:</b> I hid each business in turn and scored how well simple rules picked its real location, where guessing scores 50. Distance from rivals scored 67 for supermarkets but only 42 for cafes, so one score for every business would be wrong. A full shopping model reached 68, barely better than distance alone. I built it with AI tools.</p>
+          </details>
+        </div>
+      </article>
 
       <article class="card rv">
         <div class="art" aria-hidden="true">
